@@ -22,7 +22,7 @@ public class TarefaController {
 
     @PostMapping("/tarefas")
     public Tarefa criarTarefa(@RequestBody Tarefa tarefa) {
-        tarefaService.adicionarTarefa(tarefa);
+        Tarefa novaTarefa = tarefaService.adicionarTarefa(tarefa);
         return tarefa;
     }
 

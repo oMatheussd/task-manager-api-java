@@ -9,10 +9,16 @@ import java.util.List;
 @Service
 public class TarefaService {
 
+    private Long proximoId = 1L;
+
     private List<Tarefa> tarefas = new ArrayList<>();
 
-    public void adicionarTarefa(Tarefa tarefa) {
+    public Tarefa adicionarTarefa(Tarefa tarefa) {
+        tarefa.setId(proximoId);
+        proximoId++;
         tarefas.add(tarefa);
+
+        return tarefa;
     }
 
     public List<Tarefa> listarTarefas() {
