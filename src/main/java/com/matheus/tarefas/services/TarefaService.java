@@ -44,12 +44,9 @@ public class TarefaService {
         return tarefa;
      }
 
-    public boolean removerTarefa(Long id) {
+    public void removerTarefa(Long id) {
 
         Tarefa tarefa = buscarPorId(id);
-
         tarefas.remove(tarefa);
-        return true;
-
     }
 }
