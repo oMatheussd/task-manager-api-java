@@ -2,6 +2,7 @@ package com.matheus.tarefas.controllers;
 
 import com.matheus.tarefas.models.Tarefa;
 import com.matheus.tarefas.services.TarefaService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,7 +22,7 @@ public class TarefaController {
     }
 
     @PostMapping("/tarefas")
-    public Tarefa criarTarefa(@RequestBody Tarefa tarefa) {
+    public Tarefa criarTarefa(@Valid @RequestBody Tarefa tarefa) {
         Tarefa novaTarefa = tarefaService.adicionarTarefa(tarefa);
         return tarefa;
     }

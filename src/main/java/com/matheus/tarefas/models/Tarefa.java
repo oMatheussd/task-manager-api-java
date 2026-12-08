@@ -1,8 +1,13 @@
 package com.matheus.tarefas.models;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public class Tarefa {
 
     private Long id;
+
+    @NotBlank(message = "A descrição da tarefa não pode ficar vazia.")
     private String descricao;
     private Boolean concluido;
 
