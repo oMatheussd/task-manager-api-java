@@ -15,4 +15,12 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.badRequest().body(mensagem);
     }
+
+    @ExceptionHandler(TarefaNaoEncontradaException.class)
+    public ResponseEntity<String> TarefaNaoEncontrada(TarefaNaoEncontradaException exception) {
+
+        String mensagem = exception.getMessage();
+
+        return ResponseEntity.status(404).body(mensagem);
+    }
 }

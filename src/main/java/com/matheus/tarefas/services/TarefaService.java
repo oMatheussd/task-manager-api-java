@@ -1,5 +1,6 @@
 package com.matheus.tarefas.services;
 
+import com.matheus.tarefas.exceptions.TarefaNaoEncontradaException;
 import com.matheus.tarefas.models.Tarefa;
 import org.springframework.stereotype.Service;
 
@@ -31,30 +32,24 @@ public class TarefaService {
                 return tarefa;
             }
         }
-        return null;
+        throw new TarefaNaoEncontradaException("Tarefa não encontrada.");
      }
 
      public Tarefa atualizarTarefa(Long id, Tarefa dadosAtualizados) {
 
-        for (Tarefa tarefa : tarefas) {
+        Tarefa tarefa = buscarPorId(id);
 
-            if (tarefa.getId().equals(id)) {
-                tarefa.setDescricao(dadosAtualizados.getDescricao());
-                tarefa.setConcluido(dadosAtualizados.getConcluido());
-                return tarefa;
-            }
-        }
-        return null;
+        tarefa.setDescricao(dadosAtualizados.getDescricao());
+        tarefa.setConcluido(dadosAtualizados.getConcluido());
+        return tarefa;
      }
 
     public boolean removerTarefa(Long id) {
 
-        for (Tarefa tarefa : tarefas) {
-            if (tarefa.getId().equals(id)) {
-                tarefas.remove(tarefa);
-                return true;
-            }
-        }
-        return false;
+        Tarefa tarefa = buscarPorId(id);
+
+        tarefas.remove(tarefa);
+        return true;
+
     }
 }
